@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="split-layout" style="align-items: flex-start;">
+    
+    <div class="retro-window" style="flex: 1;">
+        <div class="window-titlebar bg-pink"><span>add_product.exe</span><div class="window-controls">_ ◻ X</div></div>
+        <div class="window-content">
+            <h2 style="font-family: 'Syne', sans-serif; font-size: 1.8rem; margin-bottom: 20px;">UPDATE STASH 🧴</h2>
+            
+            <form action="/products" method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+                
+                <div>
+                    <input type="text" class="y2k-search" style="margin-left: 0; width: 100%;" placeholder="🔍 Search from 1000+ Database..." onkeyup="filterOptions(this, 'stash_select')">
+                    
+                    <select name="name" id="stash_select" class="y2k-select" style="margin-top: 5px;" required>
+                        <option value="" disabled selected>-- Select Product --</option>
+                        {% for p in mega_db %}
+                        <option value="{{ p.name }}">{{ p.name }} ({{ p.type }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <select name="status" class="y2k-select" required>
+                    <option value="Holy Grail ✨">Holy Grail ✨</option>
+                    <option value="Just Okay 🤷‍♀️">Just Okay 🤷‍♀️</option>
+                    <option value="Running Low ⚠️">Running Low ⚠️</option>
+                    <option value="Repurchase Soon 💸">Repurchase Soon 💸</option>
+                </select>
+                
+                <button type="submit" class="y2k-btn">ADD TO STASH</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="retro-window" style="flex: 1;">
+        <div class="window-titlebar"><span>my_inventory.db</span><div class="window-controls">_ ◻ X</div></div>
+        <div class="window-content" style="max-height: 400px; overflow-y: auto;">
+            {% for p in stash %}
+            <div class="product-card" style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <strong style="font-size: 1.1rem; display: block;">{{ p.name }}</strong>
+                    <span style="font-size: 0.9rem; background: var(--black); color: white; padding: 2px 5px;">{{ p.type }}</span>
+                </div>
+                <div style="font-weight: bold; color: var(--neon-pink);">{{ p.status }}</div>
+            </div>
+            {% else %}
+            <p style="text-align: center; font-weight: bold; margin-top: 20px;">Stash kamu masih kosong nih! Yuk tambahin produk andalanmu! ✨</p>
+            {% endfor %}
+            
+            <div style="margin-top: 20px; text-align: center;">
+                <a href="/routine" class="y2k-btn" style="background: var(--neon-pink); color: white; text-decoration: none; display: inline-block; width: 100%;">➡ LANJUT KE ROUTINE</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

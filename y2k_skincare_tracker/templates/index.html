@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% if logged_in %}
+    <div class="hero-card retro-window" style="max-width: 850px; width: 100%;">
+        <div class="window-titlebar bg-pink">
+            <span>dashboard.exe</span>
+            <div class="window-controls">_ ◻ X</div>
+        </div>
+        <div class="window-content text-center">
+            <h1 class="y2k-title">WELCOME BACK, {{ username | upper }}! ✨</h1>
+            <p>Ready to get that glass skin today?</p>
+            <a href="/logout" class="y2k-btn" style="display: inline-block; text-decoration: none; padding: 5px 15px; margin-top: 20px; font-size: 1rem;">LOGOUT</a>
+        </div>
+    </div>
+
+    <div class="stats-grid" style="margin-top: 30px;">
+        <div class="stat-box retro-window">
+            <h3>🔥 Current Streak</h3>
+            <p class="stat-number">{{ stats.streak }} DAYS</p>
+        </div>
+        <div class="stat-box retro-window">
+            <h3>📓 Diary Entries</h3>
+            <p class="stat-number">{{ stats.diary|length }}</p>
+        </div>
+        <div class="stat-box retro-window">
+            <h3>🧴 Product Stash</h3>
+            <p class="stat-number">{{ stats.products|length }} Items</p>
+        </div>
+    </div>
+
+{% else %}
+    <div class="split-layout">
+        
+        <div class="hero-text">
+            <h1 class="y2k-title" style="font-size: 4.5rem; text-align: left; line-height: 1;">YOUR<br>GLOW UP<br>ERA. ✨</h1>
+            <div class="genz-desc">
+                No more gatekeeping your own glow up! 💅 <br><br>
+                Web app ini buat nge-track AM/PM routine kamu, flex consistency streak, dan dump skin mood kamu di satu vault yang aesthetic parah. Biar skin barrier tetep slay dan kamu otomatis masuk anti-breakout club. Periodt. 🎀
+            </div>
+        </div>
+
+        <div class="retro-window login-window">
+            <div class="window-titlebar bg-pink">
+                <span>login.exe</span>
+                <div class="window-controls">_ ◻ X</div>
+            </div>
+            <div class="window-content text-center">
+                <h2 style="font-family: 'Syne', sans-serif; margin-bottom: 30px; font-size: 2.5rem; text-shadow: 2px 2px 0 white;">ENTER THE VAULT 🔐</h2>
+                
+                <form action="/login" method="POST" style="display: flex; flex-direction: column; gap: 20px;">
+                    <input type="text" name="username" placeholder="Username" required class="y2k-input">
+                    <input type="password" name="password" placeholder="Password" required class="y2k-input">
+                    <button type="submit" class="y2k-btn" style="margin-top: 15px;">LOGIN TO SYSTEM</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+{% endif %}
+
+{% endblock %}

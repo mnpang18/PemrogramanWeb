@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="split-layout" style="align-items: flex-start;">
+    
+    <div class="retro-window" style="flex: 1;">
+        <div class="window-titlebar bg-pink"><span>am_routine.exe</span><div class="window-controls">_ ◻ X</div></div>
+        <div class="window-content">
+            <h2 class="y2k-title" style="font-size: 2rem;">MORNING GLOW ☀️</h2>
+            <div style="margin-top: 20px;">
+                
+                <div style="margin-bottom: 30px;">
+                    <label class="cyber-checkbox">
+                        <input type="checkbox" onchange="toggleRoutine(this, 'am_cleanser')" {% if routine.am_cleanser %}checked{% endif %}>
+                        <span class="checkmark"></span> Cleanser
+                    </label>
+                    <input type="text" class="y2k-search" placeholder="🔍 Search cleanser..." onkeyup="filterOptions(this, 'am_cleanse_select')">
+                    <select id="am_cleanse_select" class="y2k-select" style="margin-left: 45px; width: calc(100% - 45px); padding: 5px;">
+                        <option value="">-- Select Cleanser Used --</option>
+                        {% for p in products if p.type == 'Cleanser' %}<option value="{{ p.name }}">{{ p.name }}</option>{% endfor %}
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 30px;">
+                    <label class="cyber-checkbox">
+                        <input type="checkbox" onchange="toggleRoutine(this, 'am_moisturizer')" {% if routine.am_moisturizer %}checked{% endif %}>
+                        <span class="checkmark"></span> Moisturizer
+                    </label>
+                    <input type="text" class="y2k-search" placeholder="🔍 Search moisturizer..." onkeyup="filterOptions(this, 'am_moist_select')">
+                    <select id="am_moist_select" class="y2k-select" style="margin-left: 45px; width: calc(100% - 45px); padding: 5px;">
+                        <option value="">-- Select Moisturizer Used --</option>
+                        {% for p in products if p.type == 'Moisturizer' %}<option value="{{ p.name }}">{{ p.name }}</option>{% endfor %}
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 30px;">
+                    <label class="cyber-checkbox">
+                        <input type="checkbox" onchange="toggleRoutine(this, 'am_sunscreen')" {% if routine.am_sunscreen %}checked{% endif %}>
+                        <span class="checkmark"></span> Sunscreen (Wajib!)
+                    </label>
+                    <input type="text" class="y2k-search" placeholder="🔍 Search sunscreen..." onkeyup="filterOptions(this, 'am_sun_select')">
+                    <select id="am_sun_select" class="y2k-select" style="margin-left: 45px; width: calc(100% - 45px); padding: 5px;">
+                        <option value="">-- Select Sunscreen Used --</option>
+                        {% for p in products if p.type == 'Sunscreen' %}<option value="{{ p.name }}">{{ p.name }}</option>{% endfor %}
+                    </select>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="retro-window" style="flex: 1;">
+        <div class="window-titlebar bg-pink"><span>pm_routine.exe</span><div class="window-controls">_ ◻ X</div></div>
+        <div class="window-content">
+            <h2 class="y2k-title" style="font-size: 2rem;">NIGHT REPAIR 🌙</h2>
+            <div style="margin-top: 20px;">
+                
+                <div style="margin-bottom: 30px;">
+                    <label class="cyber-checkbox">
+                        <input type="checkbox" onchange="toggleRoutine(this, 'pm_cleanser')" {% if routine.pm_cleanser %}checked{% endif %}>
+                        <span class="checkmark"></span> Double Cleanse
+                    </label>
+                    <input type="text" class="y2k-search" placeholder="🔍 Search cleanser..." onkeyup="filterOptions(this, 'pm_cleanse_select')">
+                    <select id="pm_cleanse_select" class="y2k-select" style="margin-left: 45px; width: calc(100% - 45px); padding: 5px;">
+                        <option value="">-- Select Cleanser Used --</option>
+                        {% for p in products if p.type == 'Cleanser' %}<option value="{{ p.name }}">{{ p.name }}</option>{% endfor %}
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 30px;">
+                    <label class="cyber-checkbox">
+                        <input type="checkbox" onchange="toggleRoutine(this, 'pm_treatment')" {% if routine.pm_treatment %}checked{% endif %}>
+                        <span class="checkmark"></span> Treatment (Toner/Serum)
+                    </label>
+                    <input type="text" class="y2k-search" placeholder="🔍 Search treatment..." onkeyup="filterOptions(this, 'pm_treat_select')">
+                    <select id="pm_treat_select" class="y2k-select" style="margin-left: 45px; width: calc(100% - 45px); padding: 5px;">
+                        <option value="">-- Select Treatment Used --</option>
+                        {% for p in products if p.type in ['Serum', 'Toner'] %}<option value="{{ p.name }}">{{ p.name }}</option>{% endfor %}
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 30px;">
+                    <label class="cyber-checkbox">
+                        <input type="checkbox" onchange="toggleRoutine(this, 'pm_moisturizer')" {% if routine.pm_moisturizer %}checked{% endif %}>
+                        <span class="checkmark"></span> Night Cream
+                    </label>
+                    <input type="text" class="y2k-search" placeholder="🔍 Search night cream..." onkeyup="filterOptions(this, 'pm_moist_select')">
+                    <select id="pm_moist_select" class="y2k-select" style="margin-left: 45px; width: calc(100% - 45px); padding: 5px;">
+                        <option value="">-- Select Moisturizer Used --</option>
+                        {% for p in products if p.type == 'Moisturizer' %}<option value="{{ p.name }}">{{ p.name }}</option>{% endfor %}
+                    </select>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

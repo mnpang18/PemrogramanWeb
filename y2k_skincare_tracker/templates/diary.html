@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="split-layout" style="align-items: flex-start;">
+    <div class="retro-window" style="flex: 1;">
+        <div class="window-titlebar bg-pink"><span>add_entry.exe</span><div class="window-controls">_ ◻ X</div></div>
+        <div class="window-content">
+            <h2 style="font-family: 'Syne', sans-serif; font-size: 1.8rem; margin-bottom: 20px;">HOW'S THE SKIN?</h2>
+            <form action="/diary" method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+                <select name="mood" class="y2k-select" required>
+                    <option value="" disabled selected>Select Skin Mood...</option>
+                    <option value="Glowing ✨">Glowing ✨</option>
+                    <option value="Breakout 🚨">Breakout 🚨</option>
+                    <option value="Dry/Flaky 🌵">Dry/Flaky 🌵</option>
+                    <option value="Oily 🍳">Super Oily 🍳</option>
+                </select>
+                <textarea name="note" class="y2k-input" rows="4" placeholder="Spill the tea on your skin today..." required></textarea>
+                <button type="submit" class="y2k-btn">SAVE ENTRY</button>
+            </form>
+        </div>
+    </div>
+    <div class="retro-window" style="flex: 1;">
+        <div class="window-titlebar"><span>vault_logs.txt</span><div class="window-controls">_ ◻ X</div></div>
+        <div class="window-content" style="max-height: 400px; overflow-y: auto;">
+            {% for entry in entries %}
+            <div class="diary-entry">
+                <div style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 10px; border-bottom: 2px solid var(--black); padding-bottom: 5px;">
+                    <span>{{ entry.date }}</span>
+                    <span style="color: var(--neon-pink);">{{ entry.mood }}</span>
+                </div>
+                <p>{{ entry.note }}</p>
+            </div>
+            {% else %}
+            <p>No entries yet. Start logging! 🎀</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

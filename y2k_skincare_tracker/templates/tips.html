@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="split-layout" style="align-items: flex-start;">
+
+    <div class="retro-window" style="flex: 1;">
+        <div class="window-titlebar bg-pink"><span>sos_clinic.exe</span><div class="window-controls">_ ◻ X</div></div>
+        <div class="window-content">
+            <h2 class="y2k-title" style="font-size: 1.8rem;">🚨 SOS CLINIC</h2>
+            <p style="margin-bottom: 20px; font-weight: bold;">Lagi breakout? Masukin tipe kulitmu dan biarin sistem kita nyeleksi produk terbaik dari 1000 katalog!</p>
+            
+            <form action="/tips" method="POST" style="display: flex; flex-direction: column; gap: 10px;">
+                <input type="hidden" name="action_type" value="sos">
+                <select name="skin_type" class="y2k-select" required>
+                    <option value="" disabled selected>Pilih Tipe Kulit Kamu...</option>
+                    <option value="oily">Oily / Berminyak 🍳</option>
+                    <option value="dry">Dry / Kering 🌵</option>
+                    <option value="combo">Combination 🎭</option>
+                    <option value="sensitive">Sensitive / Kemerahan 🍅</option>
+                </select>
+                <button type="submit" class="y2k-btn" style="background: var(--neon-pink); color: white;">GET SOS TIPS & MATCH</button>
+            </form>
+
+            {% if sos_result %}
+            <div style="margin-top: 20px; background: white; padding: 15px; border: 3px dashed var(--black);">
+                <strong>Doctor's Note:</strong><br>
+                <p style="margin-top: 5px; margin-bottom: 15px;">{{ sos_result }}</p>
+            </div>
+            {% endif %}
+            
+            {% if recommended_products %}
+            <div style="margin-top: 20px;">
+                <h3 style="font-family: 'Syne', sans-serif; font-size: 1.2rem; margin-bottom: 10px; color: var(--neon-pink);">✨ AI MATCH FOR YOU:</h3>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    {% for p in recommended_products %}
+                    <div style="background: var(--neon-yellow); border: 2px solid var(--black); padding: 10px; display: flex; justify-content: space-between; align-items: center; box-shadow: 3px 3px 0 var(--black);">
+                        <span style="font-weight: bold; font-family: 'Space Mono', monospace; font-size: 0.85rem;">{{ p.name }}</span>
+                        <span style="background: var(--black); color: white; padding: 3px 8px; font-size: 0.75rem; text-transform: uppercase;">{{ p.type }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+    <div class="retro-window" style="flex: 1;">
+        <div class="window-titlebar"><span>time_machine.exe</span><div class="window-controls">_ ◻ X</div></div>
+        <div class="window-content">
+            <h2 class="y2k-title" style="font-size: 1.8rem; color: var(--cyan); text-shadow: 2px 2px 0 var(--black);">⏱️ SKIN PROJECTION</h2>
+            <p style="margin-bottom: 20px; font-weight: bold;">Simulasi hasil kalau kamu pakai produk dari STASH kamu secara konsisten!</p>
+            
+            <form action="/tips" method="POST" style="display: flex; flex-direction: column; gap: 10px;">
+                <input type="hidden" name="action_type" value="project">
+                
+                <select name="product" class="y2k-select" required>
+                    <option value="" disabled selected>Pilih Produk Dari Stash Kamu...</option>
+                    {% for p in products %}
+                    <option value="{{ p.name }}">{{ p.name }}</option>
+                    {% else %}
+                    <option value="" disabled>Stash kamu masih kosong! Isi dulu yuk!</option>
+                    {% endfor %}
+                </select>
+
+                <select name="duration" class="y2k-select" required>
+                    <option value="" disabled selected>Mau simulasi berapa lama?</option>
+                    <option value="1 Week">1 Minggu Konsisten</option>
+                    <option value="1 Month">1 Bulan Konsisten</option>
+                    <option value="3 Months">3 Bulan Konsisten</option>
+                </select>
+                <button type="submit" class="y2k-btn" style="background: var(--cyan);">TIME TRAVEL 🚀</button>
+            </form>
+
+            {% if projection_result %}
+            <div style="margin-top: 20px; background: white; padding: 15px; border: 3px solid var(--black); box-shadow: 4px 4px 0px var(--cyan) inset;">
+                <strong style="font-family: 'Syne', sans-serif; font-size: 1.1rem;">Hasil pakai <span style="color: var(--neon-pink);">{{ selected_prod }}</span> selama {{ duration }}:</strong><br>
+                <p style="margin-top: 10px; line-height: 1.6;">{{ projection_result }}</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="retro-window" style="max-width: 500px; margin: 0 auto;">
+    <div class="window-titlebar bg-pink"><span>streak_status.exe</span><div class="window-controls">_ ◻ X</div></div>
+    <div class="window-content" style="text-align: center; padding: 40px 20px;">
+        <h2 class="y2k-title" style="font-size: 2rem;">YOUR STREAK 🔥</h2>
+        
+        <div style="font-size: 5rem; margin: 20px 0; text-shadow: 4px 4px 0 var(--cyan);">
+            {{ streak }}
+        </div>
+        
+        <p style="font-weight: bold; font-size: 1.1rem; margin-bottom: 30px;">
+            Hari konsisten merawat skin barrier! Keep it up, bestie! 💅✨
+        </p>
+        
+        <a href="/diary" class="y2k-btn" style="background: var(--neon-yellow); color: var(--black); text-decoration: none; display: inline-block; width: 80%;">➡ LANJUT ISI DIARY 📝</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glow Up 2000 ✨</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="blob shape1"></div>
+    <div class="blob shape2"></div>
+    <div class="grid-background"></div>
+
+    <div id="toast-container"></div>
+
+    <nav class="glass-nav">
+        <a href="/" class="nav-logo">GLOW.EXE</a>
+        
+        {% if session.get('logged_in') %}
+        <div class="nav-links">
+            <a href="/routine">Routine</a>
+            <a href="/streak">Streak</a>
+            <a href="/diary">Diary</a>
+            <a href="/products">Stash</a>
+            <a href="/tips">Tips</a>
+        </div>
+        {% endif %}
+    </nav>
+    
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
